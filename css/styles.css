@@ -5,15 +5,8 @@
     --card: #246A73;
     --text: white;
     --button: #CEA0AE;
-    --hover: #D5B0AC;
+    --hover: #A8838F;
     --button-text: #160F29;
-
-    --evil-background: #c97074;
-    --evil-card: #db958c;
-    --evil-text: #160F29;
-    --evil-button: #315f51;
-    --evil-hover: #2a4f53;
-    --evil-button-text: #FFFFFF;
 }
 
 body {
@@ -23,19 +16,20 @@ body {
             "main"
             "footer";
     gap: 0.8%;
-    margin-top: 5.8%;
+    margin-top: 4em;
 }
 
 main {
     display: grid;
         grid-template-areas: 
         "intro"
-        "gallery1"
-        "gallery2"
-        "gallery3"
-        "gallery4";
+        "galleryone"
+        "gallerytwo"
+        "gallerythree"
+        "galleryfour";
     justify-items: center;
-    gap: 0.8%;
+    gap: 15px;
+    grid-area: main;
 
 }
 
@@ -47,30 +41,63 @@ nav {
     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 2px;
 }
 
+.brand { 
+    height: 3em;
+    border-radius: 5px;
+}
+
+.brand:hover, .brand:focus {
+    background-color: #1C555C;
+}
 
 .menu {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    max-height: 100vh;
 }
 
 nav .burger ~ .menu {
     background-color: var(--card);
-
     }
 
 nav a {
     color: var(--text);
     width: 100%;
+    background-color: var(--card);
+    border-radius: 5px;
     }
 
 a:focus, a:hover {
     text-decoration: underline;
+    background-color: var(--evil-hover);
+    transition: none;
 }
 
 
 .evil {
-    position: ;
+    position: absolute;
+        bottom: 0;
+}
+
+.intro {
+    grid-area: intro;
+}
+
+.galleryone {
+    grid-area: galleryone;
+}
+
+.gallerytwo {
+    grid-area: gallerytwo;
+}
+
+.gallerythree {
+    grid-area: gallerythree;
+}
+
+.galleryfour {
+    grid-area: galleryfour;
 }
 
 .card {
@@ -81,6 +108,7 @@ a:focus, a:hover {
     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
     display: flex;
         flex-direction: column;
+    height: max-content;
 }
 
 .card h2 {
@@ -95,16 +123,51 @@ a:focus, a:hover {
     padding: 5px 15px;  
 }
 
-.card p {
+.card h4 {
+    font-family: Basic;
+    font-size: 18px;
+    padding: 5px 15px;  
+}
+
+.card p, .card a {
     font-family: Basic;
     font-size: 12px;
-    padding: 0px 15px;
+    padding: 15px;
+
 }
 
 .gallery {
     display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr 1fr;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    overflow: auto;
+    margin: 15px;
+    align-self: stretch;
+}
+
+.gallery img {
+    display: flex;
+    aspect-ratio: 2/1;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+}
+
+
+.gallery img:hover, .gallery img:focus {
+    cursor: pointer;
+    object-fit: contain;
+
+}
+
+.card .pseudo {
+    background-color: var(--button);
+    color: var(--button-text);
+    margin: 15px;
+}
+.card .pseudo:hover, .card .pseudo:focus {
+    background-color: var(--hover);
 }
 
 
@@ -118,8 +181,79 @@ footer {
     display: flex;
         flex-direction: column;
         align-items: center;
+    grid-area: footer;
 }
 
-.contact {
-    width: 100%;
+
+
+@media (min-width:60em) {
+    nav {
+        position: relative;
+    }
+
+    body {
+        display: grid;
+            grid-template-areas: 
+                "nav"
+                "main"
+                "footer";
+        margin-top: 0%;
+    }
+
+    main {
+        width: 80%;
+        display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas: 
+            "intro             intro"
+            "galleryone        gallerytwo"
+            "gallerythree      galleryfour";
+        margin: auto 
+    }
+
+    .menu {
+        flex-direction: row;
+    }
+
+    nav a {
+        padding: 5px;
+        width: auto;
+    }
+
+    .evil {
+        position: relative;
+    }
+
+    .card {
+        display: flex;
+        width: 100%;
+        align-items: center;
+    }
+    
+    .gallery {
+        display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        overflow: visible;
+        margin: 15px;
+    }
+
+    
+    .gallery img:hover, .gallery img:focus {
+        animation: scale 0.3s ease forwards;
+    }
+
+    @keyframes scale {
+        from {scale: 1;}
+        to {scale: 2;}
+    }
+
+    .card .pseudo {
+        background-color: var(--button);
+        color: var(--button-text);
+        margin: 15px;
+    }
+        .card .pseudo:hover, .card .pseudo:focus {
+        background-color: var(--hover);
+    }
 }
