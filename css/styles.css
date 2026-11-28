@@ -165,6 +165,9 @@ a:focus, a:hover {
     background-color: var(--button);
     color: var(--button-text);
     margin: 15px;
+    font-family: Basic;
+    font-size: 12px;
+    padding: 15px;
 }
 .card .pseudo:hover, .card .pseudo:focus {
     background-color: var(--hover);
@@ -184,6 +187,59 @@ footer {
     grid-area: footer;
 }
 
+form {
+    position:inherit;
+    margin: 5px 15px;
+}
+
+label {
+    
+    color: grey;
+    font-family: Basic;
+    font-size: 12px;
+}
+
+input:hover, input:focus {
+    border-color: var(--background);
+    animation: thicker-border 1s;
+}
+
+    @keyframes thicker-border {
+        0% {border-width: 1px;}
+        100% {border-width: 3px;}
+    }
+
+.submitb {
+    background-image: linear-gradient(to right, var(--from), var(--to));
+    color: var(--button-text);
+    font-family: Basic;
+    font-size: 12px;
+    padding: 15px;
+    margin: 10px 0px;
+    width: 100%;
+    transition: 
+        --from 300ms ease,
+        --to 300ms ease;
+}
+
+@property --from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #CEA0AE;
+}
+
+@property --to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #A8838F;
+}
+
+.submitb:focus, .submitb:hover, .submitb:active {
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    text-decoration: underline;
+    --from: var(--button);
+    --to: var(--button);
+}
 
 
 @media (min-width:60em) {
@@ -209,6 +265,15 @@ footer {
             "galleryone        gallerytwo"
             "gallerythree      galleryfour";
         margin: auto 
+    }
+
+    .twocard {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "intro"
+        "galleryone";
+        margin: auto;
     }
 
     .menu {

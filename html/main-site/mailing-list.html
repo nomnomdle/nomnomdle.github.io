@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-    <title>Final project</title>
+    <title>mailing</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
     <script src="\responsive-nav.js-master\responsive-nav.js"></script>
     <link rel="stylesheet" href="/css/styles.css">
@@ -23,3 +23,89 @@
                     <a href="/html/evil-site/evil-index.html" class="pseudo evil">evil button</a>
                 </div>
     </nav>
+    <main class="twocard">
+        <article class="intro card">
+            <h2>join the LIST</h2>
+            <form method="post" action="/" id="fake-mailing-list">
+                <label for="name"><input type="text" id="name" name="name" placeholder="name" value="" required></label>
+                <label for="email"><input type="email" id="email" name="email-address" placeholder="email@domain.com" value="" required></label>
+                <button class="submitb button" type="submit">submit</button>
+            </form>
+        </article>
+        <article class="galleryone card">
+            <h3>a gift for you, a specially curated collection</h3>
+            <div class="gallery">
+                <img src="/img/special-gallery/catcafe.jpg" alt="a big and sleepy cat, white and orange">
+                <img src="/img/special-gallery/eepy.jpg" alt="a brownish grey sleepy cat">
+                <img src="/img/special-gallery/gumby.jpg" alt="a STUPID orange and white cat. his names gumby">
+                <img src="/img/special-gallery/scrungle bunngle.jpg" alt="an orange and white cat, sitting underneath abench to avoidt he sun. he is failing miserably.">
+            </div>
+            <a class="button pseudo" href="/index.html">return!!</a>
+        </article>
+    </main>
+    <footer class="contact">
+        <h4>thanks for stopping by. contact us below!</h4>
+        <a class="contact pseudo button" href="/html/main-site/mailing-list.html">join the mailing list(warning, we won't send you anything)</a>
+        <a class="contact pseudo button" href="/html/main-site/suggestions.html">have a cat photo? send it to us!</a>
+        <p>all images were pulled from X(formerly known as twitter). images are titled with usernames and date posted.</p>
+    </footer>
+    <script>
+	
+        const form = document.getElementById("contact-form");
+            
+        const status = document.getElementById("form-status");
+            
+        
+            
+        form.addEventListener("submit", (e) => {
+            
+            e.preventDefault();
+            
+        
+            
+            status.innerText = "Sending your message...";
+            
+        
+            
+            const data = new FormData(form);
+            
+            
+            
+            // Your Google Script URL
+            
+            const action = "https://script.google.com/macros/s/AKfycbz8WKnXNu1dUCFSS_VxPz0j235ulSXSnMeOtTb8TO5UQ6p7czCqpjCfOcdR77WbGPF7/exec";
+            
+        
+            
+            fetch(action, {
+            
+            method: "POST",
+            
+            body: data,
+            
+            mode: "no-cors", 
+            
+            })
+            
+            .then(() => {
+            
+            
+            
+                status.innerText = "Message sent successfully!";
+            
+                form.reset();
+            
+            })
+            
+            .catch((error) => {
+            
+                status.innerText = "Oops! There was a problem.";
+            
+                console.error("Error:", error);
+            
+            });
+            
+        });
+            
+    </script>
+</body>
